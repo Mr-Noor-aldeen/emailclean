@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clean an email list</title>
+<meta name="description" content="Paste a list of email addresses: duplicates removed, broken ones named, role mailboxes and likely typos flagged, clean list out.">
+<style>
+:root{--ink:#161d1a;--muted:#5e6b64;--line:#dce3df;--accent:#15803d;--bg:#f6f8f7;--card:#fff;--soft:#eefaf1}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:880px;margin:0 auto;padding:44px 20px 72px}
+h1{font-size:clamp(27px,4.2vw,38px);line-height:1.14;margin:0 0 12px;letter-spacing:-.02em}
+h2{font-size:17px;margin:0 0 12px}
+.lede{color:var(--muted);margin:0 0 30px;max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 18px}
+textarea{width:100%;min-height:170px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+button{font:inherit;border-radius:9px;padding:9px 15px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{background:#116232;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;max-height:340px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.hidden{display:none}
+.count{font-variant-numeric:tabular-nums;font-weight:600}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 6px}
+.stat{min-width:96px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:13px;color:var(--muted)}
+footer{margin-top:34px;color:var(--muted);font-size:13px;line-height:1.6}
+footer a{color:var(--accent)}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+h3{font-size:14px;margin:22px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<main>
+  <h1>Clean an email list</h1>
+  <p class="lede">Paste the list you have. You get back the addresses that are usable, a name for every one that was dropped and why, and flags for the two things that quietly cost you money: role mailboxes that never reply, and domains that are one letter off a real one.</p>
+
+  <section class="card">
+    <textarea id="input" placeholder="ana@example.com&#10;Ana@Example.com&#10;info@company.com&#10;ben@gmial.com"></textarea>
+    <div class="row">
+      <button class="primary" id="run">Clean the list</button>
+      <button id="sample">Use a sample list</button>
+      <label class="inline small muted" style="display:inline-flex;gap:8px;align-items:center">or open a file
+        <input type="file" id="file" accept=".csv,.txt,text/plain,text/csv">
+        <p class="note hidden" id="encoding-note"></p>
+      </label>
+    </div>
+    <p class="note">Anything separated by commas, semicolons, spaces or line breaks is read as one address each. Names in front of an address in angle brackets are handled.</p>
+  </section>
+
+  <section class="card hidden" id="result">
+    <h2>What is in the list</h2>
+    <div class="stats" id="stats"></div>
+    <div class="row" style="margin-top:18px">
+      <button class="primary" id="download-clean">Download the clean list</button>
+      <button id="download-report">Download the full report</button>
+      <button id="copy">Copy the clean list</button>
+    </div>
+
+    <h3 id="dropped-title">Dropped</h3>
+    <div class="scroll"><table id="dropped"></table></div>
+
+    <h3>Worth a look</h3>
+    <div class="scroll"><table id="look"></table></div>
+
+    <h3>Clean list</h3>
+    <div class="scroll"><table id="clean"></table></div>
+  </section>
+
+  <footer>
+    Runs entirely in this page. Your list is never uploaded and there is no server behind it.
+    Source: <a href="https://github.com/Mr-Noor-aldeen/emailclean">emailclean</a>.
+    Part of a set of small tools for spreadsheet files: <a href="https://mr-noor-aldeen.github.io/csv-tools/">csv-tools</a>.
+  </footer>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
